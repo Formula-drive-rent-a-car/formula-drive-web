@@ -10,9 +10,7 @@ export function llmsTxt() {
   return [
     `# ${business.name}`,
     "",
-    `> Owner-operated luxury, sports and SUV car rental in Dubai Marina, UAE. ${cars.length} cars from ${formatAED(
-      Math.min(...cars.map((c) => c.pricePerDayAED ?? Infinity)),
-    )} to ${formatAED(Math.max(...cars.map((c) => c.pricePerDayAED ?? 0)))} a day, booked directly by WhatsApp, phone or email.`,
+    `> Owner-operated luxury, sports and SUV car rental in Dubai Marina, UAE. ${cars.length} cars, booked directly by WhatsApp, phone or email.`,
     "",
     `- Phone and WhatsApp: ${business.phone.display} · Email: ${business.email}`,
     `- Roadside assistance (24/7): ${business.roadside.display}`,
