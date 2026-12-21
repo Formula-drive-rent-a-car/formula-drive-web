@@ -1,4 +1,4 @@
-import { business, faqs, locations } from "@/data/site";
+import { acceptedLicencesFaqs, acceptedLicencesPath, business, faqs, locations } from "@/data/site";
 import { carPath, cars, formatAED, type Car } from "@/data/fleet";
 
 // Structured data (JSON-LD). Absolute URLs use the canonical www host.
@@ -94,6 +94,28 @@ export const homeLd = {
     {
       "@type": "FAQPage",
       mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
+export const acceptedLicencesLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    businessLd,
+    {
+      "@type": "FAQPage",
+      mainEntity: acceptedLicencesFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+        { "@type": "ListItem", position: 2, name: "Accepted driving licences", item: abs(acceptedLicencesPath) },
+      ],
     },
   ],
 };

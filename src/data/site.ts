@@ -266,16 +266,33 @@ export const idpExemptLicenceRegions = [
   },
 ] as const;
 
+export const acceptedLicencesPath = "/accepted-driving-licenses/";
+
 export const documentsFaq = {
-  residents: "Valid UAE driving licence and Emirates ID.",
+  residents: "UAE residents need a valid UAE driving licence and Emirates ID.",
   visitors:
-    "Passport, visit/tourist visa, and a valid home-country driving licence. Visitors with a valid driving licence issued in any of the UAE/RTA-approved countries below do not need an International Driving Permit (IDP); visitors from all other countries also need an IDP alongside their home licence.",
+    "Visitors need a passport, visit/tourist visa, and a valid home-country driving licence; an International Driving Permit (IDP) is also required unless the licence was issued in a",
+  approvedLink: "UAE/RTA-approved country",
 } as const;
 
 export function documentsFaqAnswer() {
-  const regions = idpExemptLicenceRegions.map((group) => `${group.region}: ${group.countries.join(", ")}.`).join(" ");
-  return `UAE residents: ${documentsFaq.residents} Visitors: ${documentsFaq.visitors} ${regions}`;
+  return `${documentsFaq.residents} ${documentsFaq.visitors} ${documentsFaq.approvedLink} (${business.url}${acceptedLicencesPath}).`;
 }
+
+export const acceptedLicencesFaqs = [
+  {
+    q: "What documents do I need to rent a car in Dubai?",
+    a: documentsFaqAnswer(),
+  },
+  {
+    q: "Do visitors need an International Driving Permit in Dubai?",
+    a: "Visitors holding a valid driving licence issued in any UAE/RTA-approved country can drive in Dubai without an International Driving Permit (IDP). Visitors from all other countries need an IDP alongside their home-country licence.",
+  },
+  {
+    q: "Which countries are UAE/RTA-approved?",
+    a: idpExemptLicenceRegions.map((group) => `${group.region}: ${group.countries.join(", ")}.`).join(" "),
+  },
+] as const;
 
 export const mileageFaq = {
   allowance: "250 km per day",

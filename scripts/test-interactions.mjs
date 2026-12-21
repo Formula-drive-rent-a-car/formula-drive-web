@@ -237,6 +237,16 @@ const errors = [];
     assert.equal(await d.evaluate((x) => x.open), false);
   });
 
+  await check("documents FAQ links to the accepted driving licences page", async () => {
+    const d = page.locator("#faq details").first();
+    await d.locator("summary").click();
+    const link = d.getByRole("link", { name: "UAE/RTA-approved country" });
+    assert.equal(await link.getAttribute("href"), "/accepted-driving-licenses/");
+    const color = await link.evaluate((el) => getComputedStyle(el).color);
+    assert.equal(color, "rgb(204, 25, 25)");
+    await d.locator("summary").click();
+  });
+
   await check("every anchor link points to an existing section", async () => {
     const missing = await page.$$eval('a[href^="#"], a[href^="/#"]', (as) =>
       as.map((a) => a.getAttribute("href").replace(/^\//, "")).filter((h) => h.length > 1 && !document.getElementById(h.slice(1))),
@@ -389,6 +399,31 @@ const errors = [];
     assert.match(wa, /Listed rate: AED 3,000\/day \(excl\. 5% VAT\)/);
   });
   await check("car page has no horizontal scroll on a phone", async () => {
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  });
+  const licencesUrl = new URL("/accepted-driving-licenses/", url).href;
+  const licencesRes = await page.goto(licencesUrl, { waitUntil: "networkidle" });
+  await check("accepted driving licences page lists countries, canonical and structured data", async () => {
+    assert.equal(licencesRes.status(), 200);
+    assert.match(await page.locator("h1").innerText(), /Accepted driving licences/i);
+    assert.match(await page.title(), /^Accepted driving licences in Dubai \| Formula Drive Dubai$/);
+    assert.equal(
+      await page.locator('link[rel="canonical"]').getAttribute("href"),
+      "https://www.formuladriverentacar.com/accepted-driving-licenses/",
+    );
+    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+    assert.ok(ld["@graph"].some((n) => n["@type"] === "FAQPage"));
+    assert.ok(ld["@graph"].some((n) => n["@type"] === "BreadcrumbList"));
+    assert.match(await page.locator("main").innerText(), /United Kingdom/);
+    assert.match(await page.locator("main").innerText(), /JW Marriott Hotel Dubai Marina/);
+    assert.match(await page.locator("main").innerText(), /Princess Tower/);
+    assert.equal(await page.getByRole("link", { name: /Back to the fleet/ }).getAttribute("href"), "/#fleet");
+    await page.getByRole("searchbox", { name: "Search countries" }).fill("Japan");
+    await page.waitForTimeout(100);
+    assert.match(await page.locator("main").innerText(), /Japan/);
+    assert.equal(await page.getByText("United Kingdom").count(), 0);
+  });
+  await check("accepted driving licences page has no horizontal scroll on a phone", async () => {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
   });
   await ctx.close();
