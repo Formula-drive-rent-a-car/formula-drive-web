@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { acceptedLicencesPath, documentsFaq, faqs, mileageFaq } from "@/data/site";
+import { acceptedLicencesPath, documentsFaq, faqs, idpExemptLicenceRegions, licencesFaq, mileageFaq } from "@/data/site";
 import { Chevron } from "./icons";
 import { withDirham } from "./Dirham";
 import { LoopVideo } from "./LoopVideo";
@@ -29,6 +29,29 @@ export function Faq() {
                   </Link>
                   .
                 </p>
+              ) : f.q === licencesFaq.q ? (
+                <div className="pb-6 text-charcoal">
+                  <p className="max-w-[56ch]">{licencesFaq.intro}</p>
+                  <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                    {idpExemptLicenceRegions.map((group) => (
+                      <div key={group.region}>
+                        <p className="font-semibold">{group.region}</p>
+                        <ul className="mt-2 columns-2 gap-x-6" aria-label={`${group.region} countries`}>
+                          {group.countries.map((country) => (
+                            <li key={country} className="break-inside-avoid py-0.5">
+                              {country}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-5">
+                    <Link href={acceptedLicencesPath} className="link font-semibold text-red">
+                      {licencesFaq.guideLink}
+                    </Link>
+                  </p>
+                </div>
               ) : f.q === "What happens if I exceed the mileage limit?" ? (
                 <div className="max-w-[56ch] pb-6 text-charcoal">
                   <p>

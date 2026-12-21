@@ -247,6 +247,41 @@ const errors = [];
     await d.locator("summary").click();
   });
 
+  await check("licences FAQ lists approved countries by region and links to the guide", async () => {
+    const items = page.locator("#faq details");
+    assert.equal(await items.count(), 10);
+    assert.match(await items.nth(0).locator("summary").innerText(), /What documents do I need\?/);
+    const d = items.nth(1);
+    assert.match(await d.locator("summary").innerText(), /Which countries' driving licences are accepted in the UAE\?/);
+    await d.locator("summary").click();
+    assert.equal(await d.evaluate((x) => x.open), true);
+    const text = await d.innerText();
+    assert.match(text, /without an International Driving Permit \(IDP\)/);
+    assert.match(text, /Visitors from other countries need an IDP/);
+    for (const region of ["GCC", "North America", "Europe & Türkiye", "Asia-Pacific & Africa"]) {
+      assert.match(text, new RegExp(region.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    }
+    for (const country of ["Bahrain", "United States", "United Kingdom", "Türkiye", "Japan", "South Africa"]) {
+      assert.match(text, new RegExp(country));
+    }
+    const link = d.getByRole("link", { name: /View the full accepted driving licences guide/ });
+    assert.equal(await link.getAttribute("href"), "/accepted-driving-licenses/");
+    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+    const faqPage = ld["@graph"].find((n) => n["@type"] === "FAQPage");
+    assert.equal(faqPage.mainEntity.length, 10);
+    const licencesQ = faqPage.mainEntity.find((q) => q.name === "Which countries' driving licences are accepted in the UAE?");
+    assert.ok(licencesQ, "FAQPage JSON-LD missing the licences question");
+    assert.match(licencesQ.acceptedAnswer.text, /United Kingdom/);
+    assert.match(licencesQ.acceptedAnswer.text, /accepted-driving-licenses/);
+    const llms = await page.request.get(new URL("/llms.txt", url).href);
+    assert.equal(llms.status(), 200);
+    const llmsText = await llms.text();
+    assert.match(llmsText, /### Which countries' driving licences are accepted in the UAE\?/);
+    assert.match(llmsText, /Europe & Türkiye: Albania/);
+    await d.locator("summary").click();
+    assert.equal(await d.evaluate((x) => x.open), false);
+  });
+
   await check("every anchor link points to an existing section", async () => {
     const missing = await page.$$eval('a[href^="#"], a[href^="/#"]', (as) =>
       as.map((a) => a.getAttribute("href").replace(/^\//, "")).filter((h) => h.length > 1 && !document.getElementById(h.slice(1))),
