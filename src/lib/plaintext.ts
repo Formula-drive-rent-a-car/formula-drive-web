@@ -60,7 +60,7 @@ export function pricingMd() {
       .flatMap((c) => [`## ${c.name}: extra terms`, "", ...c.conditions.map((t) => `- ${t}`), ""]),
     "## How to book",
     "",
-    `Call or WhatsApp ${business.phone.display}, or email ${business.email} with the car and dates. The total, deposit and documents are confirmed before you commit; nothing is charged online.`,
+    `Call or WhatsApp ${business.phone.display}, or email ${business.email} with the car and dates. The total, deposit and documents are confirmed before you commit; nothing is charged online. A zero deposit option is available at an additional charge.`,
     "",
   ].join("\n");
 }

@@ -113,7 +113,7 @@ export const experience = {
     { title: "Direct from the owner", text: "Talk to the team that owns and prepares the car." },
     { title: "Airport and hotel delivery", text: "Timed to your flight, or to your hotel or home." },
     { title: "WhatsApp, 24/7", text: "Ask about any car, any hour, and get an answer." },
-    { title: "Zero-deposit option", text: "Available on request, alongside standard deposits." },
+    { title: "Zero-deposit option", text: "A zero deposit option is available at an additional charge." },
   ],
   video: {
     src: "/video/ferrari-f8-badge",
@@ -208,11 +208,11 @@ export const faqs = [
   },
   {
     q: "How old do I need to be?",
-    a: "Drivers must be 21 or older.",
+    a: "Drivers must be 23 and above.",
   },
   {
     q: "Is there a security deposit?",
-    a: "Yes. Deposits range from AED 1,000 to AED 10,000 depending on the car, ideally held on a credit card. A zero-deposit option is also available; ask when you enquire.",
+    a: "Yes. A refundable security deposit between AED 1,000 and AED 5,000 is required, depending on the car, ideally held on a credit card. A zero deposit option is available at an additional charge. Ask when you enquire.",
   },
   {
     q: "What is included in the price?",

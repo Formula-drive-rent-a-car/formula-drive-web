@@ -98,8 +98,8 @@ VARIANT_LINES = {"E-Hybrid", "Cayenne S", "Turbo E-Hybrid", "Turbo GT"}
 GENERAL_CONDITIONS = [
     "Minimum rental period of 24 hours; daily, weekly, monthly and longer rentals available.",
     "Standard mileage limit and insurance are included in all prices.",
-    "Security deposit between AED 1,000 and AED 10,000 depending on the car, ideally by credit card. A zero-deposit option is available.",
-    "Drivers must be 21 or older with a valid driving licence and ID.",
+    "Refundable security deposit between AED 1,000 and AED 5,000 depending on the car, ideally by credit card. A zero deposit option is available at an additional charge.",
+    "Drivers must be 23 and above with a valid driving licence and ID.",
     "UAE residents: UAE driving licence and Emirates ID. Visitors: passport, visit visa, home-country licence and International Driving Permit.",
 ]
 
