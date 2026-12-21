@@ -17,11 +17,11 @@ export const businessLd = {
   priceRange: "AED 170–3,000 per day",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Unit-06, Ground Floor, Princess Tower",
-    addressLocality: "Dubai Marina, Dubai",
+    streetAddress: "JW Marriott Hotel Dubai Marina",
+    addressLocality: "Dubai",
     addressCountry: "AE",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 25.088821, longitude: 55.146889 },
+  geo: { "@type": "GeoCoordinates", latitude: 25.077268, longitude: 55.140353 },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

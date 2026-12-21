@@ -162,7 +162,7 @@ The only element with a shadow (it floats).
 **Forms (enquiry builder)** — labels above fields at `small` 14px wght 600, fields 52px tall,
 1px `--line` border, `--white` fill, square, focus border charcoal 2px. Inline validation
 on blur with text, never colour alone. Fields: pick-up date, return date, location (Dubai
-Marina — Princess Tower / JW Marriott Hotel Marina counter), name (optional). Output: a
+JW Marriott Hotel Dubai Marina / JW Marriott Hotel Marina counter), name (optional). Output: a
 prefilled WhatsApp message; nothing pretends a booking is confirmed.
 
 **FAQ** — `<details>`/`<summary>`; question at `h3`, 36px between rows, no rules; open row

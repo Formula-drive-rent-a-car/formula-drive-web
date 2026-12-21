@@ -8,7 +8,7 @@ import { carEnquiry } from "@/lib/whatsapp";
 import { ArrowLeft, ArrowRight, CloseIcon, WhatsAppIcon } from "./icons";
 
 const pickupOptions = [
-  "Dubai Marina — Princess Tower",
+  "JW Marriott Hotel Dubai Marina",
   "JW Marriott Hotel Marina counter",
   "Delivery to my hotel or home",
   "Delivery to the airport",
