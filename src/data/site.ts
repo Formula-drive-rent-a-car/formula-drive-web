@@ -279,6 +279,18 @@ export function documentsFaqAnswer() {
   return `${documentsFaq.residents} ${documentsFaq.visitors} ${documentsFaq.approvedLink} (${business.url}${acceptedLicencesPath}).`;
 }
 
+export const licencesFaq = {
+  q: "Which countries' driving licences are accepted in the UAE?",
+  intro:
+    "Visitors holding a valid driving licence from any of the UAE/RTA-approved countries below can drive in Dubai without an International Driving Permit (IDP). Visitors from other countries need an IDP alongside their home-country licence.",
+  guideLink: "View the full accepted driving licences guide →",
+} as const;
+
+export function licencesFaqAnswer() {
+  const regions = idpExemptLicenceRegions.map((group) => `${group.region}: ${group.countries.join(", ")}.`).join(" ");
+  return `${licencesFaq.intro} ${regions} ${licencesFaq.guideLink} (${business.url}${acceptedLicencesPath})`;
+}
+
 export const acceptedLicencesFaqs = [
   {
     q: "What documents do I need to rent a car in Dubai?",
@@ -322,6 +334,10 @@ export const faqs = [
   {
     q: "What documents do I need?",
     a: documentsFaqAnswer(),
+  },
+  {
+    q: licencesFaq.q,
+    a: licencesFaqAnswer(),
   },
   {
     q: "What are your opening hours?",
