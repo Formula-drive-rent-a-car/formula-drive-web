@@ -149,7 +149,7 @@ const errors = [];
     await popup.close();
     assert.match(u, /971559453676/);
     assert.match(u, /2030-05-10 to 2030-05-12/);
-    assert.match(u, /JW Marriott Hotel Marina counter/);
+    assert.match(u, /Dubai Marina — Princess Tower/);
   });
 
   await check("Escape closes Quick View and returns focus to the card", async () => {

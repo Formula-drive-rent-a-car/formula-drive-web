@@ -9,7 +9,7 @@ import { ArrowLeft, ArrowRight, CloseIcon, WhatsAppIcon } from "./icons";
 
 const pickupOptions = [
   "JW Marriott Hotel Dubai Marina",
-  "JW Marriott Hotel Marina counter",
+  "Dubai Marina — Princess Tower",
   "Delivery to my hotel or home",
   "Delivery to the airport",
 ];
