@@ -67,7 +67,8 @@ Screenshots: run `node scripts/qa.mjs` and open `.qa/`.
 - Car names and taglines: from the client's list (`CURATION` in `scripts/build-fleet.py`).
 - Specs and model years: no confirmed figures needed; Quick View shows the live site's reference specs.
 - Opening hours: daily, 10 am – 10 pm at both locations (also in the JSON-LD). Phones, both on WhatsApp: JW Marriott Hotel Dubai Marina
-  main location +971 55 791 6550; Princess Tower office and main number +971 55 945 3676. The old landline
+  Both locations list the same two mobiles for WhatsApp and Call, primary first: +971 55 945 3676, then
+  +971 55 791 6550. Car booking WhatsApp links use +971 55 945 3676. The old landline
   +971 4 421 4433 was removed on 25 Oct 2026 at the client's request.
 - Social: Instagram `formuladrivedubai`, X `formulaonedubai`. Roadside assistance 800-4845 (24/7).
 - Hero video: the client's own Ferrari F8 Spider clips (`data/source/video/`, transcoded to
@@ -103,8 +104,8 @@ The new site now serves formuladriverentacar.com (apex redirects to `www`, the c
 ## Booking journey
 
 Every action leads to a real enquiry, never a simulated reservation or payment: WhatsApp to
-+971 55 945 3676 (with the car, dates, pick-up and name prefilled from Quick View), a call to the
-same number (or +971 55 791 6550 for the JW Marriott counter), or email.
++971 55 945 3676 (with the car, listed rate, dates, pick-up and name prefilled from Quick View), a call to the
+same number or +971 55 791 6550, or email.
 
 ## Image and video credits
 

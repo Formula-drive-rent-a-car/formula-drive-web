@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { business, locations } from "@/data/site";
-import { generalEnquiry, whatsappUrl } from "@/lib/whatsapp";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { ArrowRight, PhoneIcon, WhatsAppIcon } from "./icons";
 
 // Section 07 — two places to collect a car in Dubai Marina.
@@ -50,28 +50,28 @@ export function Locations() {
               </p>
               {loc.note && <p className="mt-3 max-w-[48ch] text-muted">{loc.note}</p>}
               <ul className="mt-5 flex flex-col gap-1">
-                <li>
-                  <a
-                    href={
-                      loc.phone.whatsapp
-                        ? whatsappUrl(
-                            `Hello Formula Drive, I'd like to rent a car from your ${loc.name} ${loc.phone.label === "Counter" ? "counter" : "office"}.`,
-                            loc.phone.whatsapp,
-                          )
-                        : generalEnquiry
-                    }
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex min-h-11 items-center gap-3 link"
-                  >
-                    <WhatsAppIcon /> WhatsApp {loc.phone.whatsapp ? loc.phone.display : business.whatsapp.display}
-                  </a>
-                </li>
-                <li>
-                  <a href={`tel:${loc.phone.tel}`} className="inline-flex min-h-11 items-center gap-3 link">
-                    <PhoneIcon /> Call {loc.phone.display}
-                  </a>
-                </li>
+                {business.phones.map((phone) => (
+                  <li key={`wa-${phone.whatsapp}`}>
+                    <a
+                      href={whatsappUrl(
+                        `Hello Formula Drive, I'd like to rent a car from your ${loc.name} ${loc.phone.label === "Counter" ? "counter" : "office"}.`,
+                        phone.whatsapp,
+                      )}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex min-h-11 items-center gap-3 link"
+                    >
+                      <WhatsAppIcon /> WhatsApp {phone.display}
+                    </a>
+                  </li>
+                ))}
+                {business.phones.map((phone) => (
+                  <li key={`tel-${phone.tel}`}>
+                    <a href={`tel:${phone.tel}`} className="inline-flex min-h-11 items-center gap-3 link">
+                      <PhoneIcon /> Call {phone.display}
+                    </a>
+                  </li>
+                ))}
               </ul>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href={loc.directions} target="_blank" rel="noopener" className="btn btn-dark">

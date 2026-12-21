@@ -12,10 +12,11 @@ export function llmsTxt() {
     "",
     `> Owner-operated luxury, sports and SUV car rental in Dubai Marina, UAE. ${cars.length} cars, booked directly by WhatsApp, phone or email.`,
     "",
-    `- Phone and WhatsApp: ${business.phone.display} · Email: ${business.email}`,
+    `- Phone and WhatsApp: ${business.phones.map((phone) => phone.display).join(" · ")} · Email: ${business.email}`,
     `- Roadside assistance (24/7): ${business.roadside.display}`,
     ...locations.map(
-      (l) => `- ${l.name} (${l.detail}): ${l.addressLines.join(", ")}. Open ${l.hours.toLowerCase()}. ${l.phone.display}${l.phone.whatsapp ? " (calls and WhatsApp)" : ""}. Google profile: ${l.google}`,
+      (l) =>
+        `- ${l.name} (${l.detail}): ${l.addressLines.join(", ")}. Open ${l.hours.toLowerCase()}. Calls and WhatsApp: ${business.phones.map((phone) => phone.display).join(", ")}. Google profile: ${l.google}`,
     ),
     "- Delivery to hotels, homes and the airport across Dubai.",
     `- Prices last checked ${pricesChecked}.`,
@@ -45,7 +46,7 @@ export function pricingMd() {
     `# Prices — ${business.name}, Dubai`,
     "",
     `Daily rental prices in UAE dirhams (AED), excluding 5% VAT. Last checked ${pricesChecked}.`,
-    "Insurance and a standard mileage limit are included. Minimum rental 24 hours; weekly and monthly rentals on request.",
+    "Insurance and 250 km per day are included. Minimum rental 24 hours; weekly and monthly rentals on request.",
     "",
     "| Car | Type | AED per day (excl. VAT) | Page |",
     "|---|---|---|---|",
@@ -60,7 +61,7 @@ export function pricingMd() {
       .flatMap((c) => [`## ${c.name}: extra terms`, "", ...c.conditions.map((t) => `- ${t}`), ""]),
     "## How to book",
     "",
-    `Call or WhatsApp ${business.phone.display}, or email ${business.email} with the car and dates. The total, deposit and documents are confirmed before you commit; nothing is charged online.`,
+    `Call or WhatsApp ${business.phones.map((phone) => phone.display).join(" or ")}, or email ${business.email} with the car and dates. The total, deposit and documents are confirmed before you commit; nothing is charged online. A zero deposit option is available at an additional charge.`,
     "",
   ].join("\n");
 }

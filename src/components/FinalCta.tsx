@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { business } from "@/data/site";
-import { generalEnquiry } from "@/lib/whatsapp";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { PhoneIcon, WhatsAppIcon } from "./icons";
 
 // Section 10 — the last photograph, the words beside it, butting into the footer.
@@ -26,12 +26,22 @@ export function FinalCta() {
             availability, the deposit and the documents you need in the same chat.
           </p>
           <div data-reveal style={{ ["--i" as string]: 2 }} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={generalEnquiry} target="_blank" rel="noopener" className="btn btn-red max-sm:px-4">
-              <WhatsAppIcon /> WhatsApp {business.whatsapp.display}
-            </a>
-            <a href={`tel:${business.phone.tel}`} className="btn btn-light max-sm:px-4">
-              <PhoneIcon /> Call {business.phone.display}
-            </a>
+            {business.phones.map((phone) => (
+              <a
+                key={`wa-${phone.whatsapp}`}
+                href={whatsappUrl("Hello Formula Drive, I'd like to rent a car. Could you share availability?", phone.whatsapp)}
+                target="_blank"
+                rel="noopener"
+                className="btn btn-red max-sm:px-4"
+              >
+                <WhatsAppIcon /> WhatsApp {phone.display}
+              </a>
+            ))}
+            {business.phones.map((phone) => (
+              <a key={`tel-${phone.tel}`} href={`tel:${phone.tel}`} className="btn btn-light max-sm:px-4">
+                <PhoneIcon /> Call {phone.display}
+              </a>
+            ))}
           </div>
           <a data-reveal style={{ ["--i" as string]: 3 }} href={`mailto:${business.email}`} className="link inline-flex min-h-11 items-center self-start">
             {business.email}

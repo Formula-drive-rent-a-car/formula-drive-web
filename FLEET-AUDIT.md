@@ -86,7 +86,7 @@ The new site shows them as **"AED x / day, excl. 5% VAT"**.
 ### Rental conditions
 13. **Car-specific conditions exist only for the Mustang** (250 km/day, AED 3 per extra km,
     AED 3,000 deposit, comprehensive insurance). For every other car the Quick View shows the
-    general conditions published on the homepage (deposit AED 1,000–10,000, 24 h minimum, 21+,
+    general conditions published on the homepage (deposit AED 1,000–5,000, 24 h minimum, 23+,
     documents).
 14. **The search-engine snippets show stale terms** that are no longer on the live pages (F8 Coupe AED 2,500,
     Urus AED 2,300 / AED 3,000, AED 10,000 deposit, AED 15/km). → Not used.

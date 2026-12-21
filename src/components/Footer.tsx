@@ -35,25 +35,31 @@ export function Footer() {
               ))}
             </address>
             <p className="mt-2 text-white/85">Open {loc.hours.toLowerCase()}</p>
-            <a href={`tel:${loc.phone.tel}`} className="inline-flex min-h-11 items-center link text-white/85">
-              {loc.phone.display}
-            </a>
+            {business.phones.map((phone) => (
+              <a key={phone.tel} href={`tel:${phone.tel}`} className="flex min-h-11 items-center link text-white/85">
+                {phone.display}
+              </a>
+            ))}
           </div>
         ))}
 
         <div className="lg:col-span-3">
           <h2 className="font-semibold">Contact</h2>
           <ul className="mt-3 flex flex-col text-white/85">
-            <li>
-              <a href={`https://wa.me/${business.whatsapp.e164}`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center link">
-                WhatsApp {business.whatsapp.display}
-              </a>
-            </li>
-            <li>
-              <a href={`tel:${business.phone.tel}`} className="inline-flex min-h-11 items-center link">
-                Call {business.phone.display}
-              </a>
-            </li>
+            {business.phones.map((phone) => (
+              <li key={`wa-${phone.whatsapp}`}>
+                <a href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center link">
+                  WhatsApp {phone.display}
+                </a>
+              </li>
+            ))}
+            {business.phones.map((phone) => (
+              <li key={`tel-${phone.tel}`}>
+                <a href={`tel:${phone.tel}`} className="inline-flex min-h-11 items-center link">
+                  Call {phone.display}
+                </a>
+              </li>
+            ))}
             <li>
               <a href={`mailto:${business.email}`} className="inline-flex min-h-11 items-center link break-all">
                 {business.email}

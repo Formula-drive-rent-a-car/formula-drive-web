@@ -4,8 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { categoryLabel, formatAmount, generalConditions, imageAlt, type Car } from "@/data/fleet";
 import { Dirham, withDirham } from "./Dirham";
+import { business } from "@/data/site";
 import { carEnquiry } from "@/lib/whatsapp";
-import { ArrowLeft, ArrowRight, CloseIcon, WhatsAppIcon } from "./icons";
+import { ArrowLeft, ArrowRight, CloseIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 
 const pickupOptions = [
   "JW Marriott Hotel Dubai Marina",
@@ -87,7 +88,7 @@ export function QuickView({ car, onClose }: { car: Car | null; onClose: () => vo
       return;
     }
     setError("");
-    window.open(carEnquiry(c.name, { from, to, location: pickup, driver: driver.trim() }), "_blank", "noopener");
+    window.open(carEnquiry(c, { from, to, location: pickup, driver: driver.trim() }), "_blank", "noopener");
   };
 
   return (
@@ -225,6 +226,27 @@ export function QuickView({ car, onClose }: { car: Car | null; onClose: () => vo
                 Enquire on WhatsApp
               </h3>
               <p className="t-small mt-2 text-muted">We reply with availability and the total. Nothing is booked or charged here.</p>
+              <ul className="mt-4 flex flex-col gap-1">
+                {business.phones.map((phone) => (
+                  <li key={`wa-${phone.whatsapp}`}>
+                    <a
+                      href={carEnquiry(c, {}, phone.whatsapp)}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex min-h-11 items-center gap-3 link"
+                    >
+                      <WhatsAppIcon /> WhatsApp {phone.display}
+                    </a>
+                  </li>
+                ))}
+                {business.phones.map((phone) => (
+                  <li key={`tel-${phone.tel}`}>
+                    <a href={`tel:${phone.tel}`} className="inline-flex min-h-11 items-center gap-3 link">
+                      <PhoneIcon /> Call {phone.display}
+                    </a>
+                  </li>
+                ))}
+              </ul>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-2">
                   <span className="t-small font-semibold">Pick-up date</span>

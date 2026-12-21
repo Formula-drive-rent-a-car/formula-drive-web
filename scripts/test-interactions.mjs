@@ -104,7 +104,9 @@ const errors = [];
   await check("card WhatsApp link targets the business number with the car named", async () => {
     const href = await page.locator("#fleet ul > li").first().locator('a[href^="https://wa.me/"]').getAttribute("href");
     assert.match(href, /^https:\/\/wa\.me\/971559453676\?text=/);
-    assert.match(decodeURIComponent(href), /Ferrari F8 Spider|Lamborghini/);
+    const text = decodeURIComponent(href);
+    assert.match(text, /Ferrari F8 Spider|Lamborghini/);
+    assert.match(text, /Listed rate: AED [\d,]+\/day \(excl\. 5% VAT\)/);
   });
 
   await check("Quick View opens without navigating, focuses its title", async () => {
@@ -145,9 +147,11 @@ const errors = [];
       page.locator('dialog.qv button[type="submit"]').click(),
     ]);
     assert.ok(popup, "no new tab opened");
+    await popup.waitForFunction(() => /whatsapp\.com|wa\.me/.test(location.href), null, { timeout: 8000 });
     const u = decodeURIComponent(popup.url().replace(/\+/g, " "));
     await popup.close();
     assert.match(u, /971559453676/);
+    assert.match(u, /Listed rate: AED [\d,]+\/day \(excl\. 5% VAT\)/);
     assert.match(u, /2030-05-10 to 2030-05-12/);
     assert.match(u, /Dubai Marina — Princess Tower/);
   });
@@ -183,11 +187,20 @@ const errors = [];
     assert.equal(await hero.evaluate((v) => v.paused), true, "hero video still playing off screen");
   });
 
-  await check("JW Marriott counter shows its own phone and hours", async () => {
-    const text = await page.locator("#locations").innerText();
-    assert.match(text, /\+971 55 791 6550/);
-    assert.match(text, /10 am – 10 pm/);
-    assert.equal(await page.locator('#locations a[href="tel:+971557916550"]').count(), 1);
+  await check("both locations show both mobiles, primary number first", async () => {
+    const cards = page.locator("#locations > div > ul > li");
+    assert.equal(await cards.count(), 2);
+    for (let i = 0; i < 2; i++) {
+      const text = await cards.nth(i).innerText();
+      const primary = text.indexOf("+971 55 945 3676");
+      const second = text.indexOf("+971 55 791 6550");
+      assert.ok(primary !== -1 && second !== -1 && primary < second, "primary number must appear above the second");
+      assert.match(text, /10 am – 10 pm/);
+      assert.equal(await cards.nth(i).locator('a[href="tel:+971559453676"]').count(), 1);
+      assert.equal(await cards.nth(i).locator('a[href="tel:+971557916550"]').count(), 1);
+      assert.equal(await cards.nth(i).locator('a[href^="https://wa.me/971559453676"]').count(), 1);
+      assert.equal(await cards.nth(i).locator('a[href^="https://wa.me/971557916550"]').count(), 1);
+    }
   });
 
   await check("reviews: arrows page to each end and dim there; a mouse drag moves the track", async () => {
@@ -254,6 +267,7 @@ const errors = [];
   const page = await ctx.newPage();
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(url, { waitUntil: "networkidle" });
+  await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
 
   await check("phone: menu opens, traps focus, Escape closes and restores focus", async () => {
     await page.getByRole("button", { name: "Open menu" }).click();
@@ -370,6 +384,9 @@ const errors = [];
     assert.ok(ld["@graph"].some((n) => n["@type"] === "Product" && n.offers?.price === 3000));
     assert.equal(await page.getByRole("link", { name: "Call now" }).count(), 1);
     assert.equal(await page.getByRole("link", { name: "WhatsApp", exact: true }).count(), 1);
+    const wa = decodeURIComponent(await page.getByRole("link", { name: "WhatsApp", exact: true }).getAttribute("href"));
+    assert.match(wa, /Ferrari F8 Spider/);
+    assert.match(wa, /Listed rate: AED 3,000\/day \(excl\. 5% VAT\)/);
   });
   await check("car page has no horizontal scroll on a phone", async () => {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
