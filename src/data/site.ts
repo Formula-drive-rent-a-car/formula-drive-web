@@ -147,7 +147,7 @@ export const reasons = [
   },
   {
     title: "Economy to exotic",
-    text: "From an MG ZS at AED 170 a day to a Ferrari F8 Spider at AED 3,000.",
+    text: "From an MG ZS to a Ferrari F8 Spider.",
     image: { src: "/fleet/ferrari-f8-spider/01.jpg", width: 1261, height: 673, alt: "Ferrari F8 Spider in yellow" },
   },
   {

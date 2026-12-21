@@ -89,8 +89,7 @@ export function Hero() {
 
         <p className="hero-fade t-body mt-4 max-w-[40ch] lg:mt-6 lg:max-w-[52ch]" style={{ ["--i" as string]: 0 }}>
           Supercar, sports car and SUV rental in Dubai Marina, booked direct with the owner. Ferrari, Lamborghini, Porsche
-          and more, from <Dirham />
-          170 a day.
+          and more.
         </p>
 
         <div className="mt-5 flex min-h-0 flex-1 flex-col gap-x-6 gap-y-5 lg:mt-8 lg:grid lg:grid-cols-12">
