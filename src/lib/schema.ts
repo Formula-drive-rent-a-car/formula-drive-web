@@ -17,11 +17,11 @@ export const businessLd = {
   priceRange: "AED 170–3,000 per day",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Unit-06, Ground Floor, Princess Tower",
-    addressLocality: "Dubai Marina, Dubai",
+    streetAddress: "JW Marriott Hotel Dubai Marina",
+    addressLocality: "Dubai",
     addressCountry: "AE",
   },
-  geo: { "@type": "GeoCoordinates", latitude: 25.088821, longitude: 55.146889 },
+  geo: { "@type": "GeoCoordinates", latitude: 25.077268, longitude: 55.140353 },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -34,13 +34,14 @@ export const businessLd = {
     { "@type": "ContactPoint", telephone: `+${business.whatsapp.e164}`, contactType: "reservations", availableLanguage: ["English"] },
   ],
   sameAs: [locations[0].google, ...business.social.map((s) => s.href)],
-  // The rental counter inside JW Marriott Hotel Marina, run by Formula Drive.
+  // Princess Tower office, the second Formula Drive location in Dubai Marina.
   department: locations.slice(1).map((loc) => ({
     "@type": "AutoRental",
     "@id": abs(`/#${loc.id}`),
     name: `${business.name} | ${loc.name}`,
     telephone: loc.phone.tel,
     address: { "@type": "PostalAddress", streetAddress: loc.addressLines[0], addressLocality: "Dubai Marina, Dubai", addressCountry: "AE" },
+    geo: { "@type": "GeoCoordinates", latitude: 25.088821, longitude: 55.146889 },
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",

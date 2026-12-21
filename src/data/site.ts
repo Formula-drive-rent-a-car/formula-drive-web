@@ -8,7 +8,7 @@ export const business = {
   shortName: "Formula Drive",
   url: "https://www.formuladriverentacar.com",
   whatsapp: { display: "+971 55 945 3676", e164: "971559453676" },
-  // Main number, for calls and WhatsApp (also the Princess Tower office).
+  // Main number, for calls and WhatsApp.
   phone: { display: "+971 55 945 3676", tel: "+971559453676" },
   roadside: { display: "800-4845", tel: "8004845" },
   hours: "Daily, 10 am – 10 pm",
@@ -20,7 +20,7 @@ export const business = {
   ],
   googleReviews: {
     count: 47,
-    // The Dubai Marina (Princess Tower) Google Business Profile.
+    // The Dubai Marina Google Business Profile.
     href: "https://www.google.com/search?kgmid=/g/11bbwqtfrz",
   },
 } as const;
@@ -57,6 +57,29 @@ export type Location = {
 
 export const locations: Location[] = [
   {
+    id: "jw-marriott-dubai-marina",
+    name: "JW Marriott Hotel Dubai Marina",
+    detail: "Formula Drive Main Location",
+    addressLines: ["JW Marriott Hotel Dubai Marina", "Dubai, UAE"],
+    hours: "Daily, 10 am – 10 pm",
+    phone: { display: "+971 55 791 6550", tel: "+971557916550", whatsapp: "971557916550", label: "Counter" },
+    google: "https://www.google.com/search?kgmid=/g/11p1_7r2cy",
+    directions: "https://www.google.com/maps/dir/?api=1&destination=JW+Marriott+Hotel+Dubai+Marina+Dubai",
+    image: {
+      src: "/locations/dubai-marina-canal.jpg",
+      width: 2400,
+      height: 1500,
+      alt: "The Dubai Marina canal and promenade",
+      caption: "Dubai Marina",
+      credit: {
+        author: "A.Savin",
+        license: "FAL 1.3",
+        licenseUrl: "https://artlibre.org/licence/lal/en/",
+        source: "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Marina_img1_asv2018-01.jpg",
+      },
+    },
+  },
+  {
     id: "princess-tower",
     name: "Dubai Marina — Princess Tower",
     detail: "Formula Drive Office",
@@ -77,29 +100,6 @@ export const locations: Location[] = [
         license: "CC BY 2.0",
         licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
         source: "https://commons.wikimedia.org/wiki/File:Dubai_Marina_Skyline.jpg",
-      },
-    },
-  },
-  {
-    id: "jw-marriott-marina",
-    name: "JW Marriott Hotel Marina",
-    detail: "Formula Drive Rental Counter",
-    addressLines: ["JW Marriott Hotel Marina", "Dubai Marina, Dubai, UAE"],
-    hours: "Daily, 10 am – 10 pm",
-    phone: { display: "+971 55 791 6550", tel: "+971557916550", whatsapp: "971557916550", label: "Counter" },
-    google: "https://www.google.com/search?kgmid=/g/11p1_7r2cy",
-    directions: "https://www.google.com/maps/dir/?api=1&destination=JW+Marriott+Hotel+Marina+Dubai",
-    image: {
-      src: "/locations/dubai-marina-canal.jpg",
-      width: 2400,
-      height: 1500,
-      alt: "The Dubai Marina canal and promenade",
-      caption: "Dubai Marina",
-      credit: {
-        author: "A.Savin",
-        license: "FAL 1.3",
-        licenseUrl: "https://artlibre.org/licence/lal/en/",
-        source: "https://commons.wikimedia.org/wiki/File:UAE_Dubai_Marina_img1_asv2018-01.jpg",
       },
     },
   },
@@ -204,7 +204,7 @@ export const faqs = [
   },
   {
     q: "What are your opening hours?",
-    a: "Our Dubai Marina office in Princess Tower and our counter at JW Marriott Hotel Marina are open every day, 10 am to 10 pm. WhatsApp enquiries are answered around the clock, and roadside assistance is available 24/7 on 800-4845.",
+    a: "Our main location at JW Marriott Hotel Dubai Marina and our Princess Tower office are open every day, 10 am to 10 pm. WhatsApp enquiries are answered around the clock, and roadside assistance is available 24/7 on 800-4845.",
   },
   {
     q: "How old do I need to be?",

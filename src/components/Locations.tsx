@@ -13,7 +13,7 @@ export function Locations() {
             Collect in <span className="text-red">Dubai Marina</span>.
           </h2>
           <p data-reveal style={{ ["--i" as string]: 1 }} className="t-body max-w-[46ch] lg:col-span-4 lg:col-start-9">
-            Pick up from our office in Princess Tower or the Formula Drive counter at JW Marriott Hotel Marina, or ask us to
+            Pick up from our main location at JW Marriott Hotel Dubai Marina or our Princess Tower office, or ask us to
             deliver the car to you.
           </p>
         </div>

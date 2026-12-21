@@ -77,12 +77,6 @@ export function Footer() {
         </ul>
         <p className="flex flex-wrap items-center gap-x-6">
           <span>© {year} Formula Drive Rent a Car. Prices in <Dirham className="mr-0" /> per day, excluding 5% VAT.</span>
-          <span>
-            Managed by{" "}
-            <a href="https://devstacklab.com/" target="_blank" rel="noopener" className="link text-white">
-              DevStack Lab
-            </a>
-          </span>
         </p>
       </div>
       </div>

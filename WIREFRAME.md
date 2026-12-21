@@ -13,7 +13,7 @@ One scrolling page. Widths: desktop 1440 (designed), tablet 768, phone 390.
 | 04 | Fleet | Every car, its real price, one tap to enquire | 15 cards, Quick View, WhatsApp |
 | 05 | Experience | Booking direct beats an agent | Owner bookings, 0% commission, no third-party fee, zero-deposit option |
 | 06 | How it works | It takes three steps | Choose · Confirm · Drive |
-| 07 | Locations | You can collect in Dubai Marina | Princess Tower office + JW Marriott Hotel Marina counter, directions |
+| 07 | Locations | You can collect in Dubai Marina | JW Marriott Hotel Dubai Marina main location + Princess Tower office, directions |
 | 08 | Why Formula Drive | The service holds up | Direct booking, 15-car fleet, 24/7 support, delivery and flexible terms |
 | 09 | Reviews + FAQ | Renters vouch for it; your questions are answered | 5 verbatim Google reviews, 8 answers from published policy |
 | 10 | Final CTA | Write to us now | WhatsApp, call, email |
@@ -123,9 +123,9 @@ The h2 "How it works" is visually hidden but present for screen readers and navi
 │ Collect in Dubai Marina.    h2       │                                       │
 ├──────────────────────────────────────┼───────────────────────────────────────┤
 │ [img 3:2]                            │ [img 3:2]                             │
-│ Dubai Marina — Princess Tower        │ JW Marriott Hotel Marina              │
-│ Unit-06, Ground Floor, Princess      │ Formula Drive rental counter          │
-│ Tower, Dubai Marina, Dubai           │ (contact via main line)               │
+│ JW Marriott Hotel Dubai Marina       │ Dubai Marina — Princess Tower         │
+│ JW Marriott Hotel Dubai Marina,      │ Formula Drive Office                  │
+│ Dubai, UAE                           │ Unit-06, Ground Floor, Princess Tower │
 │ WhatsApp · Landline                  │ WhatsApp · Landline                   │
 │ Get directions →                     │ Get directions →                      │
 └──────────────────────────────────────┴───────────────────────────────────────┘
@@ -168,7 +168,7 @@ FAQ: wide heading "Before you drive." (5.5vw) at left
 
 ```
 [LOGO red/white]          Fleet  Experience  About  Locations  Contact
-Princess Tower address    JW Marriott counter     WhatsApp / landline / email / roadside
+JW Marriott Hotel Dubai Marina    Princess Tower address     WhatsApp / landline / email / roadside
 Instagram  Facebook  X
 © 2026 Formula Drive Rent a Car LLC   Terms   Privacy        Photo credits
 ```
