@@ -1,4 +1,5 @@
-import { documentsFaq, faqs, idpExemptLicenceRegions, mileageFaq } from "@/data/site";
+import Link from "next/link";
+import { acceptedLicencesPath, documentsFaq, faqs, mileageFaq } from "@/data/site";
 import { Chevron } from "./icons";
 import { withDirham } from "./Dirham";
 import { LoopVideo } from "./LoopVideo";
@@ -21,22 +22,13 @@ export function Faq() {
                 <Chevron className="size-6 shrink-0 transition-transform duration-[280ms] ease-[var(--ease-out)] group-open:rotate-180" />
               </summary>
               {f.q === "What documents do I need?" ? (
-                <div className="max-w-[56ch] pb-6 text-charcoal">
-                  <p>
-                    <span className="font-semibold">UAE residents:</span> {documentsFaq.residents}
-                  </p>
-                  <p className="mt-3">
-                    <span className="font-semibold">Visitors:</span> {documentsFaq.visitors}
-                  </p>
-                  <dl className="mt-4 flex flex-col gap-3">
-                    {idpExemptLicenceRegions.map((group) => (
-                      <div key={group.region}>
-                        <dt className="font-semibold">{group.region}</dt>
-                        <dd className="mt-1 text-muted">{group.countries.join(", ")}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
+                <p className="max-w-[56ch] pb-6 text-charcoal">
+                  {documentsFaq.residents} {documentsFaq.visitors}{" "}
+                  <Link href={acceptedLicencesPath} className="link font-semibold text-red">
+                    {documentsFaq.approvedLink}
+                  </Link>
+                  .
+                </p>
               ) : f.q === "What happens if I exceed the mileage limit?" ? (
                 <div className="max-w-[56ch] pb-6 text-charcoal">
                   <p>

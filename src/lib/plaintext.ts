@@ -1,4 +1,4 @@
-import { business, faqs, locations } from "@/data/site";
+import { acceptedLicencesPath, business, faqs, idpExemptLicenceRegions, locations } from "@/data/site";
 import { carPath, cars, categoryLabel, formatAED, generalConditions, pricesChecked } from "@/data/fleet";
 
 // Plain-text versions of the site for AI assistants and agents (/llms.txt, /pricing.md).
@@ -32,8 +32,14 @@ export function llmsTxt() {
     "## FAQ",
     "",
     ...faqs.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Accepted driving licences",
+    "",
+    `UAE residents need a valid UAE driving licence and Emirates ID. Visitors need a passport, visit/tourist visa, and a valid home-country driving licence. Visitors holding a valid driving licence issued in any of the UAE/RTA-approved countries below can drive in Dubai without an International Driving Permit (IDP); visitors from all other countries need an IDP alongside their home licence. Full list: ${abs(acceptedLicencesPath)}`,
+    "",
+    ...idpExemptLicenceRegions.flatMap((group) => [`### ${group.region}`, "", group.countries.join(", "), ""]),
     "## More",
     "",
+    `- [Accepted driving licences](${abs(acceptedLicencesPath)})`,
     `- [Full price list](${abs("/pricing.md")})`,
     `- [Home page](${abs("/")})`,
     "",
