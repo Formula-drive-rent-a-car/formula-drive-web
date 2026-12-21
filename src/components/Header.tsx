@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { CloseIcon, MenuIcon, WhatsAppIcon, PhoneIcon } from "./icons";
 import { business, nav } from "@/data/site";
-import { generalEnquiry } from "@/lib/whatsapp";
+import { generalEnquiry, whatsappUrl } from "@/lib/whatsapp";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -101,7 +101,7 @@ export function Header() {
       <dialog
         ref={menuRef}
         aria-label="Menu"
-        onClose={() => menuButtonRef.current?.focus()}
+        onClose={() => menuButtonRef.current?.focus({ preventScroll: true })}
         onClick={(e) => {
           if ((e.target as HTMLElement).closest("a")) closeMenu();
         }}
@@ -126,12 +126,22 @@ export function Header() {
             </ul>
           </nav>
           <div className="mt-auto flex flex-col gap-3 pb-10">
-            <a href={generalEnquiry} target="_blank" rel="noopener" className="btn btn-red w-full">
-              <WhatsAppIcon /> WhatsApp {business.whatsapp.display}
-            </a>
-            <a href={`tel:${business.phone.tel}`} className="btn btn-light w-full">
-              <PhoneIcon /> Call {business.phone.display}
-            </a>
+            {business.phones.map((phone) => (
+              <a
+                key={`wa-${phone.whatsapp}`}
+                href={whatsappUrl("Hello Formula Drive, I'd like to rent a car. Could you share availability?", phone.whatsapp)}
+                target="_blank"
+                rel="noopener"
+                className="btn btn-red w-full"
+              >
+                <WhatsAppIcon /> WhatsApp {phone.display}
+              </a>
+            ))}
+            {business.phones.map((phone) => (
+              <a key={`tel-${phone.tel}`} href={`tel:${phone.tel}`} className="btn btn-light w-full">
+                <PhoneIcon /> Call {phone.display}
+              </a>
+            ))}
           </div>
         </div>
       </dialog>

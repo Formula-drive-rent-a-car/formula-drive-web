@@ -174,7 +174,7 @@ export function Fleet() {
                   <PhoneIcon /> Call now
                 </a>
                 <a
-                  href={carEnquiry(car.name)}
+                  href={carEnquiry(car)}
                   target="_blank"
                   rel="noopener"
                   aria-label={`Enquire about the ${car.name} on WhatsApp`}

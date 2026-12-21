@@ -10,6 +10,11 @@ export const business = {
   whatsapp: { display: "+971 55 945 3676", e164: "971559453676" },
   // Main number, for calls and WhatsApp.
   phone: { display: "+971 55 945 3676", tel: "+971559453676" },
+  // Both mobiles, primary first. Shown for WhatsApp and Call at every location.
+  phones: [
+    { display: "+971 55 945 3676", tel: "+971559453676", whatsapp: "971559453676" },
+    { display: "+971 55 791 6550", tel: "+971557916550", whatsapp: "971557916550" },
+  ],
   roadside: { display: "800-4845", tel: "8004845" },
   hours: "Daily, 10 am – 10 pm",
   email: "formuladriverentacar@gmail.com",
@@ -196,11 +201,110 @@ export const reviews = [
   },
 ];
 
+// UAE/RTA-approved licence countries: visitors with a licence from these places do not need an IDP.
+export const idpExemptLicenceRegions = [
+  { region: "GCC", countries: ["Bahrain", "Kuwait", "Oman", "Qatar", "Saudi Arabia"] },
+  { region: "North America", countries: ["Canada", "United States"] },
+  {
+    region: "Europe & Türkiye",
+    countries: [
+      "Albania",
+      "Austria",
+      "Belarus",
+      "Belgium",
+      "Bulgaria",
+      "Croatia",
+      "Cyprus",
+      "Denmark",
+      "Estonia",
+      "Finland",
+      "France",
+      "Germany",
+      "Greece",
+      "Hungary",
+      "Iceland",
+      "Ireland",
+      "Italy",
+      "Kosovo",
+      "Latvia",
+      "Lithuania",
+      "Luxembourg",
+      "Malta",
+      "Montenegro",
+      "Netherlands",
+      "North Macedonia",
+      "Norway",
+      "Poland",
+      "Portugal",
+      "Romania",
+      "Serbia",
+      "Slovakia",
+      "Slovenia",
+      "Spain",
+      "Sweden",
+      "Switzerland",
+      "Türkiye",
+      "Ukraine",
+      "United Kingdom",
+    ],
+  },
+  {
+    region: "Asia-Pacific & Africa",
+    countries: [
+      "Australia",
+      "Azerbaijan",
+      "China",
+      "Hong Kong",
+      "Israel",
+      "Japan",
+      "Kyrgyzstan",
+      "New Zealand",
+      "Singapore",
+      "South Africa",
+      "Uzbekistan",
+    ],
+  },
+] as const;
+
+export const documentsFaq = {
+  residents: "Valid UAE driving licence and Emirates ID.",
+  visitors:
+    "Passport, visit/tourist visa, and a valid home-country driving licence. Visitors with a valid driving licence issued in any of the UAE/RTA-approved countries below do not need an International Driving Permit (IDP); visitors from all other countries also need an IDP alongside their home licence.",
+} as const;
+
+export function documentsFaqAnswer() {
+  const regions = idpExemptLicenceRegions.map((group) => `${group.region}: ${group.countries.join(", ")}.`).join(" ");
+  return `UAE residents: ${documentsFaq.residents} Visitors: ${documentsFaq.visitors} ${regions}`;
+}
+
+export const mileageFaq = {
+  allowance: "250 km per day",
+  tiers: [
+    {
+      rate: "AED 3 per km",
+      detail: "for models like the Ford Mustang GT and standard/executive cars",
+    },
+    {
+      rate: "AED 5 per km",
+      detail: "for luxury models such as the Mercedes-AMG G 63 and Porsche Boxster",
+    },
+    {
+      rate: "AED 10 per km",
+      detail: "for supercars and exotics such as Ferrari and Lamborghini",
+    },
+  ],
+} as const;
+
+export function mileageFaqAnswer() {
+  const tiers = mileageFaq.tiers.map((tier) => `${tier.rate} ${tier.detail}`).join("; ");
+  return `A standard allowance of ${mileageFaq.allowance} is included. Extra kilometres are charged at ${tiers}.`;
+}
+
 // Answers drawn from the rental terms published on the live homepage and detail pages.
 export const faqs = [
   {
     q: "What documents do I need?",
-    a: "UAE residents: a UAE driving licence and Emirates ID. Visitors: passport, visit visa, home-country driving licence and an International Driving Permit (IDP).",
+    a: documentsFaqAnswer(),
   },
   {
     q: "What are your opening hours?",
@@ -216,7 +320,7 @@ export const faqs = [
   },
   {
     q: "What is included in the price?",
-    a: "Insurance and a standard mileage limit are included in all prices. Prices are shown per day, excluding 5% VAT.",
+    a: "Insurance and 250 km per day are included in all prices. Prices are shown per day, excluding 5% VAT.",
   },
   {
     q: "What is the minimum rental period?",
@@ -232,6 +336,6 @@ export const faqs = [
   },
   {
     q: "What happens if I exceed the mileage limit?",
-    a: "Extra kilometres are charged per km at a rate that depends on the car; for example, the Ford Mustang GT includes 250 km a day and charges AED 3 for each additional km. We confirm the limit for your car when you book.",
+    a: mileageFaqAnswer(),
   },
 ];

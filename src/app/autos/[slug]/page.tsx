@@ -120,7 +120,7 @@ export default async function CarPage({ params }: Props) {
                 <a href={`tel:${business.phone.tel}`} className="btn btn-dark">
                   <PhoneIcon /> Call now
                 </a>
-                <a href={carEnquiry(car.name)} target="_blank" rel="noopener" className="btn btn-red">
+                <a href={carEnquiry(car)} target="_blank" rel="noopener" className="btn btn-red">
                   <WhatsAppIcon /> WhatsApp
                 </a>
               </div>

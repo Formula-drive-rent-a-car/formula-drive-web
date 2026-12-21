@@ -12,7 +12,7 @@ export const businessLd = {
   url: abs("/"),
   logo: abs("/brand/formula-drive-logo-red-black.svg"),
   image: abs("/fleet/lamborghini-evo-spider/01.webp"),
-  telephone: business.phone.tel,
+  telephone: business.phones.map((phone) => phone.tel),
   email: business.email,
   priceRange: "AED 170–3,000 per day",
   address: {
@@ -30,16 +30,19 @@ export const businessLd = {
       closes: "22:00",
     },
   ],
-  contactPoint: [
-    { "@type": "ContactPoint", telephone: `+${business.whatsapp.e164}`, contactType: "reservations", availableLanguage: ["English"] },
-  ],
+  contactPoint: business.phones.map((phone) => ({
+    "@type": "ContactPoint",
+    telephone: phone.tel,
+    contactType: "reservations",
+    availableLanguage: ["English"],
+  })),
   sameAs: [locations[0].google, ...business.social.map((s) => s.href)],
   // Princess Tower office, the second Formula Drive location in Dubai Marina.
   department: locations.slice(1).map((loc) => ({
     "@type": "AutoRental",
     "@id": abs(`/#${loc.id}`),
     name: `${business.name} | ${loc.name}`,
-    telephone: loc.phone.tel,
+    telephone: business.phones.map((phone) => phone.tel),
     address: { "@type": "PostalAddress", streetAddress: loc.addressLines[0], addressLocality: "Dubai Marina, Dubai", addressCountry: "AE" },
     geo: { "@type": "GeoCoordinates", latitude: 25.088821, longitude: 55.146889 },
     openingHoursSpecification: [

@@ -85,10 +85,12 @@ ADDED = {
     "lamborghini-urus-green": dict(
         id=900001, like="rent-lamborghini-urus", added="2026-10-25",
         name="Lamborghini Urus (Green)", tagline="Features a 4.0-liter Twin-Turbo V8 Engine", price=2500,
-        alts=["front three-quarter view with the Burj Khalifa behind", "front view with the Dubai skyline",
+        alts=["front three-quarter view with the Dubai Marina skyline", "front view with the Dubai Marina skyline",
+              "front three-quarter view with palm trees", "front three-quarter view from the driver's side",
+              "side view from the driver's side", "side view from the passenger side",
               "steering wheel and digital instrument cluster", "white leather front seats and panoramic roof",
               "centre console touchscreens"],
-        positions={0: "50% 85%", 1: "50% 85%"}),
+        positions={}),
 }
 
 # Spec lines that describe other variants of the model, not the car offered.
@@ -97,10 +99,10 @@ VARIANT_LINES = {"E-Hybrid", "Cayenne S", "Turbo E-Hybrid", "Turbo GT"}
 # Conditions published on the live site that apply to every rental.
 GENERAL_CONDITIONS = [
     "Minimum rental period of 24 hours; daily, weekly, monthly and longer rentals available.",
-    "Standard mileage limit and insurance are included in all prices.",
+    "250 km per day and insurance are included in all prices.",
     "Refundable security deposit between AED 1,000 and AED 5,000 depending on the car, ideally by credit card. A zero deposit option is available at an additional charge.",
     "Drivers must be 23 and above with a valid driving licence and ID.",
-    "UAE residents: UAE driving licence and Emirates ID. Visitors: passport, visit visa, home-country licence and International Driving Permit.",
+    "UAE residents: valid UAE driving licence and Emirates ID. Visitors: passport, visit/tourist visa and a valid home-country driving licence. An IDP is also required unless the licence was issued in a UAE/RTA-approved country.",
 ]
 
 
