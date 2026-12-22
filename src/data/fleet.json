@@ -75,43 +75,51 @@
       "summary": "The Ferrari F8 Spider is a breathtaking convertible supercar that combines extreme performance with Italian design excellence. As the open-top version of the F8 Tributo, it delivers track-level power with the thrill of open-air driving.",
       "images": [
         {
-          "src": "/fleet/ferrari-f8-spider/01.jpg",
+          "src": "/fleet/ferrari-f8-spider/01.webp",
+          "width": 2470,
+          "height": 2734,
+          "sourceUrl": "client-supplied",
+          "alt": "open-top front three-quarter view with the Dubai Marina skyline",
+          "position": "50% 72%"
+        },
+        {
+          "src": "/fleet/ferrari-f8-spider/02.jpg",
           "width": 1261,
           "height": 673,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4510-2.jpg"
         },
         {
-          "src": "/fleet/ferrari-f8-spider/02.jpg",
+          "src": "/fleet/ferrari-f8-spider/03.jpg",
           "width": 1626,
           "height": 1200,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4487.jpg"
         },
         {
-          "src": "/fleet/ferrari-f8-spider/03.webp",
+          "src": "/fleet/ferrari-f8-spider/04.webp",
           "width": 1280,
           "height": 956,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4508.webp"
         },
         {
-          "src": "/fleet/ferrari-f8-spider/04.webp",
+          "src": "/fleet/ferrari-f8-spider/05.webp",
           "width": 1200,
           "height": 1328,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4486.webp"
         },
         {
-          "src": "/fleet/ferrari-f8-spider/05.webp",
+          "src": "/fleet/ferrari-f8-spider/06.webp",
           "width": 1200,
           "height": 1311,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4504.webp"
         },
         {
-          "src": "/fleet/ferrari-f8-spider/06.webp",
+          "src": "/fleet/ferrari-f8-spider/07.webp",
           "width": 1200,
           "height": 1600,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4505.webp"
         },
         {
-          "src": "/fleet/ferrari-f8-spider/07.webp",
+          "src": "/fleet/ferrari-f8-spider/08.webp",
           "width": 1200,
           "height": 1600,
           "sourceUrl": "https://formuladriverentacar.com/wp-content/uploads/2026/04/thumbnail_IMG_4509.webp"

@@ -87,13 +87,18 @@ export function WhyUs() {
                   i % 2 ? "bg-grey" : "bg-white"
                 }`}
               >
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden bg-grey">
                   <Image
                     src={r.image.src}
                     alt={r.image.alt}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 84vw"
-                    className="scale-[1.12] object-cover [translate:var(--px,0px)_var(--py,0px)]"
+                    className={
+                      r.image.height > r.image.width
+                        ? "object-contain"
+                        : "scale-[1.12] object-cover [translate:var(--px,0px)_var(--py,0px)]"
+                    }
+                    style={{ objectPosition: "position" in r.image ? r.image.position : undefined }}
                   />
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-6 [transform:translateZ(28px)] lg:p-7">
