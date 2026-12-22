@@ -97,7 +97,10 @@ export function Hero() {
           <div className="flex min-h-[260px] flex-1 gap-3 lg:contents [@media(max-height:760px)]:min-h-[150px]">
           {/* The fleet, changing under the pinned headline */}
           <div className="hero-media relative flex-[3] overflow-hidden bg-grey lg:order-2 lg:col-span-6 lg:col-start-4">
-            {heroSeries.map(({ car, img }, i) => (
+            {heroSeries.map(({ car, img }, i) => {
+              // Portrait stills crop the car's nose or tail in the tall tablet/phone pane.
+              const portrait = img.height > img.width;
+              return (
               <Image
                 key={car.slug}
                 src={img.src}
@@ -105,12 +108,14 @@ export function Hero() {
                 fill
                 priority={i === 0}
                 sizes="(min-width: 1024px) 50vw, 60vw"
-                className={`object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-out)] ${
+                style={{ objectPosition: img.position }}
+                className={`${portrait ? "object-contain lg:object-cover" : "object-cover"} transition-[opacity,transform] duration-700 ease-[var(--ease-out)] ${
                   i === step ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
                 }`}
                 aria-hidden={i !== step}
               />
-            ))}
+              );
+            })}
           </div>
 
           {/* Each car's own portrait clip beside its photograph, cross-fading with it. */}

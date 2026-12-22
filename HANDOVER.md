@@ -23,7 +23,7 @@ npm run build && npm start
 | `src/components/` | One component per section, plus `QuickView`, `Logo`, `Reveal`, `icons` |
 | `src/data/site.ts` | **Edit content here**: contact details, locations, experience points, steps, reasons, reviews, FAQ |
 | `src/data/fleet.json` | **Fleet data** (generated, see below), loaded through `src/data/fleet.ts` |
-| `public/fleet/` | Fleet photographs, original bytes, `01` = card image |
+| `public/fleet/` | Fleet photographs, `01` = card image. Most files are the original bytes; the Ferrari F8 Spider lead is a client-supplied open-top shot optimised to WebP |
 | `public/brand/` | Web versions of the official logos (background square removed, canvas trimmed) |
 | `brand/original/` | The official SVGs exactly as supplied |
 | `data/source/` | Snapshot of the live site (API export, pages, all 153 original images) |
@@ -48,6 +48,11 @@ come from the data, but the test expectations in `scripts/test-interactions.mjs`
 
 To add a car: add its photos under `data/source/raw-images/<slug>/`, add its entry to the snapshot
 or directly to `fleet.json`, and add a `CURATION` row.
+
+**Lead photo supplied later** (Ferrari F8 Spider open-top shot, December 2026): put the optimised
+file in `data/source/added/<slug>/01.webp`, add a `LEAD` row in `scripts/build-fleet.py` (alt text
+and optional `object-position`), then run `python3 scripts/build-fleet.py`. The new photo becomes
+gallery image 01; the previous photos stay behind it in order.
 
 ## Quality checks (all run on the production build)
 

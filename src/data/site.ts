@@ -153,7 +153,13 @@ export const reasons = [
   {
     title: "Economy to exotic",
     text: "From an MG ZS to a Ferrari F8 Spider.",
-    image: { src: "/fleet/ferrari-f8-spider/01.jpg", width: 1261, height: 673, alt: "Ferrari F8 Spider in yellow" },
+    image: {
+      src: "/fleet/ferrari-f8-spider/01.webp",
+      width: 2470,
+      height: 2734,
+      alt: "Open-top yellow Ferrari F8 Spider with the Dubai Marina skyline",
+      position: "50% 55%",
+    },
   },
   {
     title: "24/7 support",

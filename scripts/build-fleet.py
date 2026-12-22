@@ -77,6 +77,16 @@ CURATION = {
         categories=["suvs", "economy"], images=[0, 1, 3, 2, 4, 5]),
 }
 
+# Client-supplied lead photos inserted in front of a curated gallery (first = card image).
+# `position` is the CSS object-position used when the portrait shot is cropped to 4:3.
+LEAD = {
+    "ferrari-f8-spider": dict(
+        file="data/source/added/ferrari-f8-spider/01.webp",
+        alt="open-top front three-quarter view with the Dubai Marina skyline",
+        position="50% 72%",
+    ),
+}
+
 # Cars added after the live-site snapshot, supplied directly by the client. Each copies the
 # specs, summary, terms and categories of `like` (same model, different colour) and uses the
 # client's photos in data/source/added/<slug>/, in file order (first = card image).
@@ -158,10 +168,28 @@ def main():
         dest = os.path.join(out_img_root, slug)
         os.makedirs(dest, exist_ok=True)
         images = []
+        lead = LEAD.get(slug)
+        offset = 1 if lead else 0
+        if lead:
+            src_path = os.path.join(ROOT, lead["file"])
+            ext = os.path.splitext(src_path)[1].lower().replace("jpeg", "jpg")
+            name = f"01{ext}"
+            shutil.copyfile(src_path, os.path.join(dest, name))
+            w, h = Image.open(src_path).size
+            img = {
+                "src": f"/fleet/{slug}/{name}",
+                "width": w,
+                "height": h,
+                "sourceUrl": "client-supplied",
+                "alt": lead["alt"],
+            }
+            if lead.get("position"):
+                img["position"] = lead["position"]
+            images.append(img)
         for n, idx in enumerate(cur["images"]):
             src = imgs_all[idx]
             ext = os.path.splitext(src["file"])[1].lower().replace("jpeg", "jpg")
-            name = f"{n + 1:02d}{ext}"
+            name = f"{n + 1 + offset:02d}{ext}"
             shutil.copyfile(os.path.join(ROOT, src["file"]), os.path.join(dest, name))
             images.append({
                 "src": f"/fleet/{slug}/{name}",
