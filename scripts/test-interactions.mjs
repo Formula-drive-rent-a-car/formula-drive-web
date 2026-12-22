@@ -32,6 +32,19 @@ const errors = [];
     assert.deepEqual(untitled, []);
   });
 
+  await check("hero headline is Make an entrance.", async () => {
+    const h1 = page.locator("#hero-title");
+    const text = (await h1.innerText()).replace(/\s+/g, " ");
+    assert.match(text, /MAKE AN ENTRANCE\./);
+    assert.doesNotMatch(text, /EXTRAORDINARY/);
+    assert.equal(await h1.getAttribute("aria-label"), "Make an entrance. Luxury and supercar rental in Dubai.");
+    const entrance = h1.locator(".text-red");
+    assert.equal((await entrance.innerText()).trim(), "ENTRANCE");
+    assert.equal(await entrance.evaluate((el) => getComputedStyle(el).color), "rgb(204, 25, 25)");
+    const periodColor = await h1.locator(".hero-word").nth(2).evaluate((el) => getComputedStyle(el).color);
+    assert.equal(periodColor, "rgb(38, 38, 38)");
+  });
+
   await check("hero changes car as the page scrolls", async () => {
     const caption = page.locator("#top p[aria-live]");
     const first = await caption.innerText();
@@ -313,6 +326,24 @@ const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(url, { waitUntil: "networkidle" });
   await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
+
+  await check("phone: hero headline is two lines, MAKE AN over ENTRANCE.", async () => {
+    const lines = await page.locator("#hero-title > span:not(.sr-only)").evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { text: el.innerText.replace(/\s+/g, " ").trim(), y: r.y, w: r.width, display: getComputedStyle(el).display };
+      }),
+    );
+    assert.equal(lines.length, 2);
+    assert.equal(lines[0].text, "MAKE AN");
+    assert.equal(lines[1].text, "ENTRANCE.");
+    assert.ok(lines[1].y > lines[0].y + 8, "second line should sit below the first");
+    const entrance = page.locator("#hero-title .hero-word").nth(2);
+    const box = await entrance.boundingBox();
+    const frame = await page.locator("#hero-title").boundingBox();
+    assert.ok(box.width > frame.width * 0.9, `ENTRANCE. should fill the frame, got ${box.width} of ${frame.width}`);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  });
 
   await check("phone: menu opens, traps focus, Escape closes and restores focus", async () => {
     await page.getByRole("button", { name: "Open menu" }).click();

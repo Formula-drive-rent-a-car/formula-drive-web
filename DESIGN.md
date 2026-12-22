@@ -14,7 +14,7 @@ a white ground, charcoal type, one red, and large photographs of the actual flee
 doing the talking. Premium comes from scale, restraint and real pictures,
 not from chrome, gradients or glass.
 
-**The idea.** The hero line *DRIVE THE EXTRAORDINARY.* holds its place while the
+**The idea.** The hero line *MAKE AN ENTRANCE.* holds its place while the
 Formula Drive fleet changes beneath it, one car per scroll step, like turning the
 pages of a catalogue. Everything after the hero releases into calm, readable sections.
 
@@ -81,15 +81,15 @@ Its expanded width echoes the logo's wide geometric wordmark without copying it.
 
 | Step | Use | Desktop | Phone | Settings |
 | --- | --- | --- | --- | --- |
-| `display` | Hero line (one line from tablet up), pinned; the three verbs | fitted to the frame: `min(112px, 100cqi / 18.1)` (≈75px at 1440) | `100cqi / 8.75` (≈41px at 390) | wdth 125 (wdth 100 on phones), wght 700, uppercase, tracking -0.03em, leading 0.9 |
+| `display` | Hero line (one line from tablet up), pinned; the three verbs | fitted to the frame: `min(128px, 100cqi / 13.6)` (≈100px at 1440) | `100cqi / 5.85` (≈61px at 390) | wdth 125 (wdth 100 on phones), wght 700, uppercase, tracking -0.03em, leading 0.9 |
 | `h2` | Section headings | `clamp(34px, 5vw, 84px)` (72px at 1440) | 34px | wdth 112, wght 650, tracking -0.025em, leading 0.98 |
 | `h3` | Car names, statements, FAQ questions, quotes | `clamp(21px, 1.6vw, 26px)` (23px at 1440) | 21px | wdth 100, wght 600, tracking -0.01em, leading 1.12 |
 | `body` | Running text, buttons, form fields | 18px | 18px | wdth 100, wght 400, leading 1.55, measure 45–68ch |
 | `small` | Captions, price meta, legal | 14px | 14px | wdth 100, wght 500, leading 1.45 |
 
-The display size is calculated from the measured width of "EXTRAORDINARY." (8.59em at wdth 100,
-10.96em at wdth 125) inside a size container, so the headline fills the frame and never overflows.
-Measured on the built page: 14 / 18 / 23 / 72 / 122 / 212 px.
+The display size is calculated from the measured width of "ENTRANCE." (5.74em at wdth 100) on
+phones and "MAKE AN ENTRANCE." (13.46em at wdth 125) from tablet up, inside a size container, so
+the headline fills the frame and never overflows.
 
 - Five sizes, no more. Prices use `font-variant-numeric: tabular-nums`.
 - Headlines: two lines or fewer at every width; left-aligned; centred only once (the final CTA).

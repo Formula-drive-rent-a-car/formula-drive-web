@@ -42,8 +42,8 @@ WhatsApp + call, close ✕ (Esc).
 ```
 screen 1 (load)
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│ DRIVE THE                                                                     │  h1, display step,
-│ EXTRAORDINARY.                                                                │  pinned (sticky)
+│ MAKE AN                                                                       │  h1, display step,
+│ ENTRANCE.                                                                     │  pinned (sticky)
 │                                                                               │
 │        ┌──────────────────────────────────────────────┐   Lamborghini Huracán │
 │        │                                              │   EVO Spyder          │
