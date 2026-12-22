@@ -7,6 +7,7 @@ export const business = {
   name: "Formula Drive Rent a Car",
   shortName: "Formula Drive",
   url: "https://www.formuladriverentacar.com",
+  foundingDate: "2013",
   whatsapp: { display: "+971 55 945 3676", e164: "971559453676" },
   // Main number, for calls and WhatsApp.
   phone: { display: "+971 55 945 3676", tel: "+971559453676" },

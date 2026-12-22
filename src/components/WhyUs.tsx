@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
-import { reasons } from "@/data/site";
+import { business, reasons } from "@/data/site";
 import { withDirham } from "./Dirham";
 
 // Section 08 — four reasons as tall photo cards. They rise in one after another as the section
@@ -69,7 +69,7 @@ export function WhyUs() {
             Why <span className="text-red-on-dark">Formula</span> Drive.
           </h2>
           <p data-reveal style={{ ["--i" as string]: 1 }} className="t-body max-w-[46ch] lg:col-span-4 lg:col-start-9">
-            A Dubai Marina rental company that owns its fleet, answers its phone and puts the car where you need it.
+            A Dubai Marina rental company in business since {business.foundingDate} that owns its fleet, answers its phone and puts the car where you need it.
           </p>
         </div>
 
