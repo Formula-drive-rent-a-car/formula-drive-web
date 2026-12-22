@@ -10,6 +10,7 @@ export const businessLd = {
   "@id": businessId,
   name: business.name,
   url: abs("/"),
+  foundingDate: business.foundingDate,
   logo: abs("/brand/formula-drive-logo-red-black.svg"),
   image: abs("/fleet/lamborghini-evo-spider/01.webp"),
   telephone: business.phones.map((phone) => phone.tel),
