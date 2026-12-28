@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { CloseIcon, MenuIcon, WhatsAppIcon, PhoneIcon } from "./icons";
 import { business, nav } from "@/data/site";
 import { generalEnquiry, whatsappUrl } from "@/lib/whatsapp";
 
 export function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string>("");
   const menuRef = useRef<HTMLDialogElement>(null);
@@ -22,7 +24,7 @@ export function Header() {
 
   // Highlight the nav link of the section crossing the upper third of the viewport.
   useEffect(() => {
-    const ids = nav.map((n) => n.href.slice(2));
+    const ids = nav.filter((n) => n.href.startsWith("/#")).map((n) => n.href.slice(2));
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
       (entries) => {
@@ -52,9 +54,11 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-9">
+          <ul className="flex items-center gap-5 xl:gap-9">
             {nav.map((item) => {
-              const isActive = active === item.href.slice(2);
+              const isActive = item.href.startsWith("/#")
+                ? pathname === "/" && active === item.href.slice(2)
+                : pathname === item.href || pathname.startsWith(item.href);
               return (
                 <li key={item.href}>
                   <a
