@@ -1,5 +1,6 @@
 import { acceptedLicencesFaqs, acceptedLicencesPath, business, faqs, locations } from "@/data/site";
 import { carPath, cars, formatAED, type Car } from "@/data/fleet";
+import { blogPath, postPath, posts, type BlogPost } from "@/data/blog";
 
 // Structured data (JSON-LD). Absolute URLs use the canonical www host.
 const abs = (path: string) => `${business.url}${path}`;
@@ -133,6 +134,76 @@ export function carLd(car: Car) {
           { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
           { "@type": "ListItem", position: 2, name: "Fleet", item: abs("/#fleet") },
           { "@type": "ListItem", position: 3, name: car.name, item: abs(carPath(car)) },
+        ],
+      },
+    ],
+  };
+}
+
+export const blogIndexLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    businessLd,
+    {
+      "@type": "CollectionPage",
+      "@id": abs(`${blogPath}#page`),
+      name: "Dubai car rental guides",
+      url: abs(blogPath),
+      isPartOf: { "@id": abs("/#business") },
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: posts.map((post, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: abs(postPath(post)),
+          name: post.title,
+        })),
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+        { "@type": "ListItem", position: 2, name: "Guides", item: abs(blogPath) },
+      ],
+    },
+  ],
+};
+
+export function blogPostLd(post: BlogPost) {
+  const path = postPath(post);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      businessLd,
+      {
+        "@type": "BlogPosting",
+        "@id": abs(`${path}#article`),
+        headline: post.title,
+        description: post.description,
+        datePublished: post.published,
+        dateModified: post.updated,
+        inLanguage: "en-AE",
+        mainEntityOfPage: abs(path),
+        image: abs(post.hero.src),
+        author: { "@id": businessId },
+        publisher: { "@id": businessId },
+        about: { "@id": businessId },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: post.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+          { "@type": "ListItem", position: 2, name: "Guides", item: abs(blogPath) },
+          { "@type": "ListItem", position: 3, name: post.title, item: abs(path) },
         ],
       },
     ],

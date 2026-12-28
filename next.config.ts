@@ -30,7 +30,6 @@ const toHome = [
   "/cars/:car",
   "/autos",
   "/luxury-car-rental-dubai",
-  "/blog/:path*",
   "/contact-3",
   "/author/:name",
   "/cart",
